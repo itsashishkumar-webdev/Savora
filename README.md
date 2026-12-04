@@ -20,4 +20,5 @@ Run the development server.
 # Developer
 Ashish Kumar
 GitHub: https://github.com/itsashishkumar-webdev/Savora
+
 This project was developed as part of my web development learning journey
