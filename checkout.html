@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | SAVORA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --orange: #f4511e;
+            --dark-orange: #d93b12;
+            --red: #b91524;
+            --cream: #fff8ef;
+            --text: #292929;
+            --muted: #777;
+            --border: #f0e3d9;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at top left, #ffe3c9, transparent 35%),
+                linear-gradient(135deg, #fff8ef, #fff0e4);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(120deg, #b91524, #f4511e, #ff8a32);
+            color: white;
+            padding: 22px 6%;
+            box-shadow: 0 5px 20px #b9152425;
+        }
+
+        .header-content {
+            max-width: 1150px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .brand span {
+            color: #ffe39c;
+        }
+
+        .header-tagline {
+            font-size: 14px;
+            opacity: 0.95;
+            margin-top: 5px;
+        }
+
+        .secure-badge {
+            background: #ffffff20;
+            border: 1px solid #ffffff60;
+            padding: 10px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        /* INTRODUCTION */
+
+        .intro {
+            max-width: 1150px;
+            margin: 35px auto 0;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .intro .eyebrow {
+            color: var(--orange);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .intro h1 {
+            font-size: clamp(27px, 4vw, 38px);
+            color: #2c2420;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* MAIN LAYOUT */
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 30px auto 50px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: start;
+            gap: 25px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 28px;
+            border-radius: 20px;
+            border: 1px solid #f3e6dc;
+            box-shadow: 0 12px 35px #7a3c1710;
+            min-width: 0;
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 25px;
+        }
+
+        .heading-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            background: #fff0e5;
+            border-radius: 14px;
+            font-size: 24px;
+        }
+
+        .card-heading h2 {
+            font-size: 22px;
+            color: #33241e;
+            margin-bottom: 5px;
+        }
+
+        .card-heading p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #e6d9cf;
+            border-radius: 10px;
+            background: #fffdfa;
+            font-family: inherit;
+            font-size: 15px;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="tel"]:focus,
+        textarea:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px #f4511e18;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #aaa;
+        }
+
+        textarea {
+            min-height: 105px;
+            resize: vertical;
+        }
+
+        /* PAYMENT */
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fff7ef;
+            border: 1px solid #ffdfc6;
+            padding: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .payment-option input {
+            accent-color: var(--orange);
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .payment-option label {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .payment-option small {
+            display: block;
+            margin-top: 5px;
+            color: var(--muted);
+            font-weight: normal;
+        }
+
+        /* BUTTON */
+
+        .place-order {
+            width: 100%;
+            margin-top: 24px;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(110deg, #b91524, #f4511e);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 7px 17px #f4511e30;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .place-order:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px #f4511e40;
+        }
+
+        .place-order:disabled {
+            opacity: 0.65;
+            cursor: wait;
+            transform: none;
+        }
+
+        /* ORDER SUMMARY */
+
+        .summary-card {
+            position: sticky;
+            top: 20px;
+        }
+
+        .summary-banner {
+            background: linear-gradient(120deg, #fff0df, #fff8ed);
+            border-radius: 14px;
+            padding: 17px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .summary-banner .food-icon {
+            font-size: 32px;
+        }
+
+        .summary-banner strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .summary-banner p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        #orderItems {
+            min-height: 70px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0e9e3;
+        }
+
+        .order-item strong {
+            display: block;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .item-quantity {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .item-price {
+            font-weight: bold;
+            white-space: nowrap;
+            color: #382820;
+        }
+
+        .empty-cart {
+            padding: 18px 0;
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .empty-cart a {
+            color: var(--orange);
+            font-weight: bold;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 16px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .price-row span:last-child {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .total-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-top: 2px dashed #f0d8c7;
+            margin-top: 20px;
+            padding-top: 20px;
+        }
+
+        .total-label {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .total-amount {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--orange);
+            overflow-wrap: anywhere;
+        }
+
+        .price-note {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: var(--orange);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #8a7569;
+            font-size: 12px;
+            border-top: 1px solid #f0e1d6;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 760px) {
+            .header-content {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .brand {
+                font-size: 28px;
+            }
+
+            .intro {
+                margin-top: 28px;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+                width: 94%;
+                margin-top: 24px;
+            }
+
+            .card {
+                padding: 21px;
+            }
+
+            .summary-card {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <div>
+            <div class="brand">🍊 SAV<span>ORA</span></div>
+            <p class="header-tagline">
+                Fresh flavours. Happy moments.
+            </p>
+        </div>
+
+        <div class="secure-badge">
+            🛒 Your order, your way
+        </div>
+    </div>
+</header>
+
+<section class="intro">
+    <p class="eyebrow">One last step</p>
+    <h1>Complete Your Order 🍕</h1>
+    <p>
+        Great food is just a few details away.
+        Fill in your delivery information below.
+    </p>
+</section>
+
+<main class="container">
+
+    <!-- DELIVERY DETAILS -->
+
+    <section class="card">
+
+        <div class="card-heading">
+            <div class="heading-icon">📍</div>
+            <div>
+                <h2>Delivery Details</h2>
+                <p>Where should we deliver your food?</p>
+            </div>
+        </div>
+
+        <form id="checkoutForm" action="/place-order" method="POST">
+
+            <!-- IMPORTANT: These IDs are different from the display IDs. -->
+            <input type="hidden" id="orderItemsInput" name="items">
+            <input type="hidden" id="orderTotalInput" name="total">
+
+            <div class="form-group">
+                <label for="customerName">Full Name</label>
+                <input
+                    type="text"
+                    id="customerName"
+                    name="name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter your 10-digit mobile number"
+                    pattern="[6-9][0-9]{9}"
+                    maxlength="10"
+                    inputmode="numeric"
+                    autocomplete="tel"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Complete Delivery Address</label>
+                <textarea
+                    id="address"
+                    name="address"
+                    placeholder="House number, street, area, city and PIN code"
+                    autocomplete="street-address"
+                    required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Payment Method</label>
+
+                <div class="payment-option">
+                    <input
+                        type="radio"
+                        id="cod"
+                        name="payment_method"
+                        value="Cash on Delivery"
+                        checked>
+
+                    <label for="cod">
+                        💵 Cash on Delivery
+                        <small>Pay when your order arrives.</small>
+                    </label>
+                    <div class="payment-option">
+    <input
+        type="radio"
+        id="online"
+        name="payment_method"
+        value="Online Payment"
+    >
+
+    <label for="online">
+        💳 Online Payment
+        <small>Pay securely online.</small>
+    </label>
+</div>
+                </div>
+            </div>
+
+            <button type="submit" id="placeOrderButton" class="place-order">
+                Place Order · ₹<span id="buttonTotal">0</span>
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- ORDER SUMMARY -->
+
+    <section class="card summary-card">
+
+        <div class="card-heading">
+            <div class="heading-icon">🛍️</div>
+            <div>
+                <h2>Order Summary</h2>
+                <p>Here's what you're ordering.</p>
+            </div>
+        </div>
+
+        <div class="summary-banner">
+            <div class="food-icon">🍔</div>
+            <div>
+                <strong>Made fresh for you!</strong>
+                <p>
+                    Your favourite food, delivered to your doorstep.
+                </p>
+            </div>
+        </div>
+
+        <!-- Visible order items -->
+        <div id="orderItems">
+            <p class="empty-cart">Loading your order...</p>
+        </div>
+
+        <div class="price-row">
+            <span>Subtotal</span>
+            <span>₹<span id="subtotalAmount">0</span></span>
+        </div>
+
+        <div class="price-row">
+            <span>Delivery fee</span>
+            <span id="deliveryFee">₹0</span>
+        </div>
+
+        <div class="total-row">
+            <span class="total-label">Total Amount</span>
+            <span class="total-amount">
+                ₹<span id="totalAmount">0</span>
+            </span>
+        </div>
+
+        <p class="price-note">
+            Prices are displayed in Indian rupees.
+            Delivery charges, if applicable, are included in the total.
+        </p>
+
+        <a class="back-link" href="/restaurants">
+            ← Browse restaurants
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 SAVORA · Made with ❤️ for food lovers
+</footer>
+
+<script>
+    // Read the cart saved by restaurant.html.
+    let savedCart = {};
+    let savedFoods = [];
+
+    try {
+        savedCart = JSON.parse(
+            sessionStorage.getItem("savoraCart") || "{}"
+        );
+
+        savedFoods = JSON.parse(
+            sessionStorage.getItem("savoraFoods") || "[]"
+        );
+
+        if (
+            !savedCart ||
+            typeof savedCart !== "object" ||
+            Array.isArray(savedCart)
+        ) {
+            savedCart = {};
+        }
+
+        if (!Array.isArray(savedFoods)) {
+            savedFoods = [];
+        }
+    } catch (error) {
+        savedCart = {};
+        savedFoods = [];
+    }
+
+    // Separate IDs prevent the original duplicate-ID bug.
+    const orderItemsDisplay = document.getElementById("orderItems");
+    const subtotalDisplay = document.getElementById("subtotalAmount");
+    const totalDisplay = document.getElementById("totalAmount");
+    const buttonTotalDisplay = document.getElementById("buttonTotal");
+
+    const orderItemsInput = document.getElementById("orderItemsInput");
+    const orderTotalInput = document.getElementById("orderTotalInput");
+
+    const placeOrderButton = document.getElementById("placeOrderButton");
+
+    let subtotal = 0;
+    let itemCount = 0;
+    let orderDescription = "";
+
+    function formatRupees(amount) {
+        return Number(amount).toLocaleString("en-IN", {
+            maximumFractionDigits: 2
+        });
+    }
+
+    function renderOrderSummary() {
+        subtotal = 0;
+        itemCount = 0;
+        const validItems = [];
+
+        for (const [id, quantityValue] of Object.entries(savedCart)) {
+            const quantity = Number(quantityValue);
+
+            const food = savedFoods.find(
+                item => Number(item.id) === Number(id)
+            );
+
+            if (
+                !food ||
+                !Number.isInteger(quantity) ||
+                quantity <= 0 ||
+                !Number.isFinite(Number(food.price)) ||
+                Number(food.price) < 0
+            ) {
+                continue;
+            }
+
+            const price = Number(food.price);
+            const itemTotal = price * quantity;
+
+            subtotal += itemTotal;
+            itemCount += quantity;
+
+            validItems.push({
+                food: food,
+                quantity: quantity,
+                itemTotal: itemTotal
+            });
+        }
+
+        if (validItems.length === 0) {
+            orderItemsDisplay.innerHTML = `
+                <div class="empty-cart">
+                    <p>Your cart is empty. 🍽️</p>
+                    <p>Please return to the menu and add some delicious food.</p>
+                </div>
+            `;
+
+            orderDescription = "";
+            placeOrderButton.disabled = true;
+        } else {
+            orderItemsDisplay.innerHTML = validItems.map(item => `
+                <div class="order-item">
+                    <div>
+                        <strong>${escapeHTML(item.food.name)}</strong>
+                        <div class="item-quantity">
+                            Quantity: ${item.quantity}
+                        </div>
+                    </div>
+
+                    <div class="item-price">
+                        ₹${formatRupees(item.itemTotal)}
+                    </div>
+                </div>
+            `).join("");
+
+            orderDescription = validItems.map(item =>
+                `${item.food.name} x ${item.quantity}`
+            ).join(", ");
+
+            placeOrderButton.disabled = false;
+        }
+
+        /*
+         * Delivery fee is set to ₹0 because no delivery charge
+         * was configured in the original project.
+         */
+        const deliveryCharge = 0;
+        const total = subtotal + deliveryCharge;
+
+        subtotalDisplay.textContent = formatRupees(subtotal);
+        totalDisplay.textContent = formatRupees(total);
+        buttonTotalDisplay.textContent = formatRupees(total);
+
+        orderTotalInput.value = total.toFixed(2);
+        orderItemsInput.value = orderDescription;
+    }
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, function(character) {
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            };
+
+            return entities[character];
+        });
+    }
+
+    document.getElementById("checkoutForm").addEventListener(
+        "submit",
+        function(event) {
+            // Prevent submission until the form is validated.
+            event.preventDefault();
+
+            renderOrderSummary();
+
+            if (itemCount === 0 || subtotal <= 0) {
+                alert(
+                    "Your cart is empty. Please return to the menu and add food."
+                );
+                return;
+            }
+
+            const name = document.getElementById("customerName").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const address = document.getElementById("address").value.trim();
+
+            if (!name || !phone || !address) {
+                alert("Please complete all delivery details.");
+                return;
+            }
+
+            if (!/^[6-9][0-9]{9}$/.test(phone)) {
+                alert("Please enter a valid 10-digit Indian mobile number.");
+                return;
+            }
+
+            const paymentMethod = document.querySelector(
+                'input[name="payment_method"]:checked'
+            );
+
+            if (!paymentMethod) {
+                alert("Please select a payment method.");
+                return;
+            }
+
+            // Update the hidden fields sent to Flask.
+            orderItemsInput.value = orderDescription;
+            orderTotalInput.value = subtotal.toFixed(2);
+
+            // Submit the form to the existing Flask route.
+            placeOrderButton.disabled = true;
+            placeOrderButton.textContent = "Placing your order...";
+
+            this.submit();
+        }
+    );
+
+    // Show the correct cart as soon as checkout opens.
+    renderOrderSummary();
+</script>
+
+</body>
+</html>

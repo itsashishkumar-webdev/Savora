@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Your Order | SAVORA</title>
+
+    <style>
+        :root {
+            --orange: #f15a24;
+            --orange-dark: #d94316;
+            --cream: #fff8f1;
+            --text: #252525;
+            --muted: #777;
+            --border: #f0e5dc;
+            --green: #25865b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            background: var(--cream);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Navigation */
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 7%;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 29px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: var(--orange);
+        }
+
+        .logo span {
+            color: var(--text);
+        }
+
+        .home-link {
+            color: #444;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .home-link:hover {
+            color: var(--orange);
+        }
+
+        /* Hero section */
+
+        .hero {
+            padding: 45px 20px 75px;
+            background:
+                radial-gradient(circle at 85% 20%, #ffdfbd 0, transparent 25%),
+                linear-gradient(135deg, #fff0e3, #fff9f3);
+            text-align: center;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 8px 14px;
+            background: #fff;
+            border: 1px solid #ffddc9;
+            border-radius: 30px;
+            color: var(--orange-dark);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .hero h1 {
+            max-width: 650px;
+            margin: 19px auto 12px;
+            font-size: clamp(30px, 5vw, 46px);
+            line-height: 1.12;
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 span {
+            color: var(--orange);
+        }
+
+        .hero > p {
+            max-width: 480px;
+            margin: 0 auto;
+            color: #70675f;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* Main tracking card */
+
+        .tracking-card {
+            width: calc(100% - 32px);
+            max-width: 530px;
+            margin: -38px auto 55px;
+            padding: 32px;
+            position: relative;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: 0 18px 50px rgba(91, 54, 27, 0.09);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 15px;
+            background: #fff0e5;
+            border-radius: 18px;
+            font-size: 30px;
+        }
+
+        .tracking-card h2 {
+            margin: 0;
+            text-align: center;
+            font-size: 23px;
+        }
+
+        .card-description {
+            margin: 10px 0 26px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 14px;
+            border: 1px solid #e6ddd5;
+            border-radius: 11px;
+            background: #fffdfa;
+            transition: border-color 0.2s;
+        }
+
+        .input-wrap:focus-within {
+            border-color: var(--orange);
+            outline: 3px solid #f15a241a;
+        }
+
+        .input-icon {
+            font-size: 20px;
+        }
+
+        input {
+            width: 100%;
+            min-width: 0;
+            padding: 15px 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--text);
+            font-size: 16px;
+        }
+
+        input::placeholder {
+            color: #aaa;
+        }
+
+        .track-button {
+            width: 100%;
+            margin-top: 16px;
+            padding: 16px;
+            border: none;
+            border-radius: 11px;
+            background: var(--orange);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .track-button:hover {
+            background: var(--orange-dark);
+            transform: translateY(-1px);
+        }
+
+        .privacy-note {
+            margin: 16px 0 0;
+            color: #888;
+            font-size: 11px;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        /* Error message */
+
+        .error {
+            margin-top: 18px;
+            padding: 13px;
+            border-radius: 10px;
+            background: #fff0f0;
+            color: #b42318;
+            font-size: 13px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* Order details */
+
+        .order-result {
+            margin-top: 26px;
+            padding-top: 23px;
+            border-top: 1px solid var(--border);
+        }
+
+        .order-number {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .order-number strong {
+            display: block;
+            margin-top: 6px;
+            color: var(--text);
+            font-size: 26px;
+            letter-spacing: 0;
+        }
+
+        .status-pill {
+            display: inline-block;
+            margin: 17px auto 22px;
+            padding: 9px 15px;
+            border-radius: 30px;
+            background: #fff0e5;
+            color: var(--orange-dark);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .status-heading {
+            margin: 0 0 8px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .status-message {
+            margin: 0 0 24px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .progress {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            position: relative;
+            gap: 4px;
+            margin: 26px 0;
+        }
+
+        .progress::before {
+            content: "";
+            position: absolute;
+            top: 15px;
+            left: 12%;
+            right: 12%;
+            height: 3px;
+            background: #e8e3de;
+        }
+
+        .progress-step {
+            position: relative;
+            z-index: 1;
+            min-width: 0;
+            text-align: center;
+        }
+
+        .progress-dot {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 10px;
+            border: 3px solid #e8e3de;
+            border-radius: 50%;
+            background: #fff;
+            color: #888;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .progress-step.complete .progress-dot,
+        .progress-step.current .progress-dot {
+            border-color: var(--green);
+            background: var(--green);
+            color: #fff;
+        }
+
+        .progress-label {
+            color: #777;
+            font-size: 10px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .progress-step.current .progress-label {
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        .order-info {
+            padding: 16px;
+            border-radius: 12px;
+            background: #fff9f4;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            font-size: 13px;
+        }
+
+        .info-row + .info-row {
+            border-top: 1px solid #f0e5dc;
+        }
+
+        .info-label {
+            color: var(--muted);
+        }
+
+        .info-value {
+            max-width: 65%;
+            text-align: right;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .price {
+            color: var(--orange-dark);
+        }
+
+        /* Footer */
+
+        footer {
+            padding: 25px 16px;
+            border-top: 1px solid var(--border);
+            background: #fff;
+            color: #888;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        footer strong {
+            color: var(--orange);
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 16px 20px;
+            }
+
+            .hero {
+                padding: 38px 18px 65px;
+            }
+
+            .tracking-card {
+                padding: 24px 19px;
+            }
+
+            .progress-label {
+                font-size: 9px;
+            }
+
+            .info-row {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}" class="logo">
+            SAVORA<span>.</span>
+        </a>
+
+        <a href="{{ url_for('home') }}" class="home-link">
+            ← Back to Home
+        </a>
+    </nav>
+
+    <section class="hero">
+        <div class="eyebrow">YOUR FOOD JOURNEY</div>
+
+        <h1>
+            Good food is on<br>
+            its way <span>to you.</span>
+        </h1>
+
+        <p>
+            Every delicious moment is worth waiting for.
+            Enter your order ID and see how your meal is progressing.
+        </p>
+    </section>
+
+    <main class="tracking-card">
+
+        <div class="card-icon">🛵</div>
+
+        <h2>Track your order</h2>
+
+        <p class="card-description">
+            Your order ID is shown on the confirmation page
+            after you place an order.
+        </p>
+
+        <form action="{{ url_for('track_order') }}" method="POST">
+
+            <label for="order_id">ORDER ID</label>
+
+            <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">#</span>
+
+                <input
+                    type="number"
+                    id="order_id"
+                    name="order_id"
+                    min="1"
+                    step="1"
+                    required
+                    placeholder="Enter your order number"
+                    value="{{ order_id or '' }}"
+                >
+            </div>
+
+            <button class="track-button" type="submit">
+                Track My Order &nbsp; →
+            </button>
+
+        </form>
+
+        <p class="privacy-note">
+            🔒 Enter the order ID from your confirmation page.
+        </p>
+
+        {% if error %}
+            <div class="error" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        {% if order %}
+
+            <section class="order-result">
+
+                <div class="order-number">
+                    YOUR ORDER NUMBER
+                    <strong>#{{ order["id"] }}</strong>
+                </div>
+
+                {% set current_status = order["status"] or "Pending" %}
+
+                <div style="text-align:center;">
+                    <span class="status-pill">
+                        {{ current_status }}
+                    </span>
+                </div>
+
+                <h3 class="status-heading">
+                    {% if current_status == "Delivered" %}
+                        Enjoy your meal! 🎉
+                    {% elif current_status == "Out for Delivery" %}
+                        Your food is on its way! 🛵
+                    {% elif current_status == "Preparing" %}
+                        Your meal is being prepared 👨‍🍳
+                    {% else %}
+                        We've received your order!
+                    {% endif %}
+                </h3>
+
+                <p class="status-message">
+                    {% if current_status == "Delivered" %}
+                        Your order has been marked as delivered. Thank you for choosing SAVORA!
+                    {% elif current_status == "Out for Delivery" %}
+                        Your meal has left the restaurant and is on its way.
+                    {% elif current_status == "Preparing" %}
+                        The restaurant is preparing your delicious meal.
+                    {% else %}
+                        Your order is confirmed and waiting for preparation.
+                    {% endif %}
+                </p>
+
+                {% set stages = ["Pending", "Preparing", "Out for Delivery", "Delivered"] %}
+                {% set status_index = stages.index(current_status) if current_status in stages else 0 %}
+
+                <div class="progress" aria-label="Order progress">
+
+                    {% for stage in stages %}
+                        <div class="progress-step
+                            {% if loop.index0 < status_index %}complete{% endif %}
+                            {% if loop.index0 == status_index %}current{% endif %}">
+
+                            <div class="progress-dot">
+                                {% if loop.index0 < status_index %}
+                                    ✓
+                                {% else %}
+                                    {{ loop.index }}
+                                {% endif %}
+                            </div>
+
+                            <div class="progress-label">
+                                {{ stage }}
+                            </div>
+
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+                <div class="order-info">
+
+                    <div class="info-row">
+                        <span class="info-label">Customer</span>
+                        <span class="info-value">
+                            {{ order["customer_name"] }}
+                        </span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Your items</span>
+                        <span class="info-value">
+                            {{ order["items"] }}
+                        </span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Order total</span>
+                        <span class="info-value price">
+                            ₹{{ order["total"] }}
+                        </span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        Made with ❤️ and delicious food by <strong>SAVORA</strong><br>
+        Good food. Good mood.
+    </footer>
+
+</body>
+</html>

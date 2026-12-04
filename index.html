@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SAVORA | Good Food, Good Mood</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+     href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+
+        <a href="/" class="brand">
+            <span class="brand-icon">✿</span>
+
+            <span class="brand-text">
+                <strong>SAVORA</strong>
+                <small>Good Food · Good Mood</small>
+            </span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#restaurants">Restaurants</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+
+<div class="search-wrapper">
+            <form class="search-box" action="/restaurants" method="get">
+                <button type="submit" aria-label="Search">⌕</button>
+
+                <input
+    type="search"
+    id="savora-search"
+    name="q"
+    placeholder="🍕 Search pizza, burgers, restaurants..."
+    aria-label="Search food or restaurant"
+    autocomplete="off"
+    aria-expanded="false"
+    aria-controls="savora-search-suggestions"
+>
+
+<div id="savora-search-suggestions" class="savora-search-suggestions" hidden>
+    <p class="savora-search-label">🔥 Popular searches</p>
+    <button type="button" data-search="Pizza">🍕 Pizza</button>
+    <button type="button" data-search="Burger">🍔 Burger</button>
+    <button type="button" data-search="Biryani">🍛 Biryani</button>
+    <button type="button" data-search="Ice cream">🍦 Ice cream</button>
+</div>
+            </form>
+</div>
+
+            <a href="/cart" class="cart-button" aria-label="Shopping cart">
+                🛒
+                <span class="cart-count">0</span>
+            </a>
+
+            {% if session.get('username') %}
+    <span>Welcome, {{ session.get('username') }}!</span>
+    <a href="/logout" class="login-button">Logout</a>
+{% else %}
+    <a href="/login" class="login-button">Login</a>
+{% endif %}
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    FAST & FRESH
+                </span>
+
+                <h1>
+                    Delicious Food<br>
+                    <span>Delivered To You</span>
+                </h1>
+
+                <p class="hero-description">
+                    Craving something tasty? Discover the best restaurants
+                    and enjoy your favourite meals, delivered right
+                    to your doorstep.
+                </p>
+
+                <a href="#restaurants" class="primary-button">
+                    <span>♨</span>
+                    Order Now
+                    <span class="button-arrow">›</span>
+                </a>
+
+                <div class="hero-benefits">
+
+                    <div class="benefit">
+                        <span class="benefit-icon">🚚</span>
+
+                        <div>
+                            <strong>Fast Delivery</strong>
+                            <small>Within 30 Minutes</small>
+                        </div>
+                    </div>
+
+                    <div class="benefit">
+                        <span class="benefit-icon">♢</span>
+
+                        <div>
+                            <strong>Safe & Secure</strong>
+                            <small>Secure Payments</small>
+                        </div>
+                    </div>
+
+                    <div class="benefit">
+                        <span class="benefit-icon">☆</span>
+
+                        <div>
+                            <strong>Top Rated</strong>
+                            <small>Best Restaurants</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-visual">
+
+                <div class="hero-shape"></div>
+
+                <div class="hero-decoration decoration-one">✦</div>
+                <div class="hero-decoration decoration-two">✧</div>
+
+                <div class="hero-message">
+                    Good<br>
+                    Food<br>
+                    Good<br>
+                    Mood
+                    <span>♡</span>
+                </div>
+
+                <img
+                    class="hero-food"
+                    src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1100&q=90"
+                    alt="Juicy gourmet burger">
+
+                <div class="floating-tag">
+                    <span>🍔</span>
+
+                    <div>
+                        <strong>Made with Love</strong>
+                        <small>Freshness in every bite</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOD CATEGORIES -->
+
+        <section class="categories section-container" id="categories">
+
+            <div class="section-heading centered">
+
+                <span class="section-label">BROWSE BY CATEGORY</span>
+
+                <h2>What Are You Craving?</h2>
+
+                <p>
+                    Something delicious is waiting for you.
+                </p>
+
+            </div>
+
+
+            <div class="category-grid">
+
+                <a href="/restaurants?category=Burgers" class="category-card">
+                    <div class="category-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80"
+                            alt="Burger">
+                    </div>
+
+                    <span>Burgers</span>
+                </a>
+
+
+                <a href="/restaurants?category=Pizza" class="category-card">
+                    <div class="category-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=300&q=80"
+                            alt="Pizza">
+                    </div>
+
+                    <span>Pizza</span>
+                </a>
+
+
+                <a href="/restaurants?category=Indian" class="category-card">
+                    <div class="category-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=300&q=80"
+                            alt="Indian food">
+                    </div>
+
+                    <span>Indian</span>
+                </a>
+
+
+                <a href="/restaurants?category=Chinese" class="category-card">
+                    <div class="category-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=300&q=80"
+                            alt="Chinese food">
+                    </div>
+
+                    <span>Chinese</span>
+                </a>
+
+
+                <a href="/restaurants?category=Desserts" class="category-card">
+                    <div class="category-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=300&q=80"
+                            alt="Chocolate cake">
+                    </div>
+
+                    <span>Desserts</span>
+                </a>
+
+
+                <a href="/restaurants?category=Beverages" class="category-card">
+                    <div class="category-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=300&q=80"
+                            alt="Refreshing beverage">
+                    </div>
+
+                    <span>Beverages</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- POPULAR RESTAURANTS -->
+
+        <section class="restaurants section-container" id="restaurants">
+
+            <div class="restaurant-heading">
+
+                <div class="section-heading">
+
+                    <span class="section-label">TOP RESTAURANTS</span>
+
+                    <h2>Popular Restaurants</h2>
+
+                    <p>
+                        Discover amazing places near you, selected
+                        for great taste and quality.
+                    </p>
+
+                </div>
+
+                <a href="/restaurants" class="view-all">
+                    View All <span>›</span>
+                </a>
+
+            </div>
+
+
+            <div class="restaurant-grid">
+
+                <!-- RESTAURANT 1 -->
+
+                <article class="restaurant-card">
+
+                    <div class="restaurant-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=650&q=85"
+                            alt="Freshly baked pizza">
+
+                        <span class="image-heart">♡</span>
+
+                        <span class="delivery-badge">25–35 min</span>
+
+                    </div>
+
+                    <div class="restaurant-details">
+
+                        <div class="restaurant-title">
+                            <div class="restaurant-logo pizza-logo">P</div>
+
+                            <div>
+                                <h3>Pizza Palace</h3>
+                                <p>Italian · Pizza · Fast Food</p>
+                            </div>
+                        </div>
+
+                        <div class="restaurant-meta">
+                            <span class="rating">★ 4.5</span>
+                            <span>(2.3k+ reviews)</span>
+                        </div>
+
+                        <a href="/restaurant/1" class="restaurant-button">
+                            Order Now
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- RESTAURANT 2 -->
+
+                <article class="restaurant-card">
+
+                    <div class="restaurant-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=650&q=85"
+                            alt="Gourmet cheeseburger">
+
+                        <span class="image-heart">♡</span>
+
+                        <span class="delivery-badge">20–30 min</span>
+
+                    </div>
+
+                    <div class="restaurant-details">
+
+                        <div class="restaurant-title">
+                            <div class="restaurant-logo burger-logo">S</div>
+
+                            <div>
+                                <h3>Burger House</h3>
+                                <p>Burgers · American · Fast Food</p>
+                            </div>
+                        </div>
+
+                        <div class="restaurant-meta">
+                            <span class="rating">★ 4.3</span>
+                            <span>(1.8k+ reviews)</span>
+                        </div>
+
+                        <a href="/restaurant/2" class="restaurant-button">
+                            Order Now
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- RESTAURANT 3 -->
+
+                <article class="restaurant-card">
+
+                    <div class="restaurant-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=650&q=85"
+                            alt="Indian rice dish">
+
+                        <span class="image-heart">♡</span>
+
+                        <span class="delivery-badge">30–40 min</span>
+
+                    </div>
+
+                    <div class="restaurant-details">
+
+                        <div class="restaurant-title">
+                            <div class="restaurant-logo biryani-logo">B</div>
+
+                            <div>
+                                <h3>Biryani House</h3>
+                                <p>Indian · Biryani · North Indian</p>
+                            </div>
+                        </div>
+
+                        <div class="restaurant-meta">
+                            <span class="rating">★ 4.6</span>
+                            <span>(1.2k+ reviews)</span>
+                        </div>
+
+                        <a href="/restaurant/3" class="restaurant-button">
+                            Order Now
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- RESTAURANT 4 -->
+
+                <article class="restaurant-card">
+
+                    <div class="restaurant-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=650&q=85"
+                            alt="Chocolate dessert cake">
+
+                        <span class="image-heart">♡</span>
+
+                        <span class="delivery-badge">20–30 min</span>
+
+                    </div>
+
+                    <div class="restaurant-details">
+
+                        <div class="restaurant-title">
+                            <div class="restaurant-logo dessert-logo">D</div>
+
+                            <div>
+                                <h3>Sweet Cravings</h3>
+                                <p>Desserts · Bakery · Cakes</p>
+                            </div>
+                        </div>
+
+                        <div class="restaurant-meta">
+                            <span class="rating">★ 4.7</span>
+                            <span>(1.5k+ reviews)</span>
+                        </div>
+
+                        <a href="/restaurant/4" class="restaurant-button">
+                            Order Now
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROMOTIONAL BANNER -->
+
+        <section class="promo section-container">
+
+            <div class="promo-content">
+
+                <span class="section-label">A LITTLE EXTRA HAPPINESS</span>
+
+                <h2>
+                    Good food.<br>
+                    Great moments.
+                </h2>
+
+                <p>
+                    Your favourite flavours are just a click away.
+                    Find something delicious today.
+                </p>
+
+                <a href="#restaurants" class="primary-button">
+                    Explore Food <span>›</span>
+                </a>
+
+            </div>
+
+            <div class="promo-visual">
+                <img
+                    src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=85"
+                    alt="Delicious pizza ready to share">
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer" id="about">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+
+                <a href="/" class="brand footer-logo">
+                    <span class="brand-icon">✿</span>
+
+                    <span class="brand-text">
+                        <strong>SAVORA</strong>
+                        <small>Good Food · Good Mood</small>
+                    </span>
+                </a>
+
+                <p>
+                    Bringing people together,<br>
+                    one delicious meal at a time.
+                </p>
+
+                <span class="copyright">
+                    © 2026 SAVORA. College Project.
+                </span>
+
+            </div>
+
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="/">Home</a>
+                <a href="#restaurants">Restaurants</a>
+                <a href="#categories">Categories</a>
+                <a href="#about">About Us</a>
+            </div>
+
+
+            <div class="footer-column" id="contact">
+                <h3>Customer Support</h3>
+                <a href="#contact">Help & FAQ</a>
+                <a href="#contact">Terms & Conditions</a>
+                <a href="#contact">Privacy Policy</a>
+                <a href="mailto:hello@savora.example">Get in Touch</a>
+            </div>
+
+
+            <div class="footer-column social-column">
+                <h3>Follow Us</h3>
+
+                <div class="social-links">
+                    <a href="#contact" aria-label="Facebook">f</a>
+                    <a href="#contact" aria-label="Instagram">◎</a>
+                    <a href="#contact" aria-label="Social media">♥</a>
+                </div>
+
+                <p>Stay hungry. Stay happy.</p>
+            </div>
+
+
+            <div class="footer-slogan">
+                <span>Good Food</span>
+                <span>Brings People</span>
+                <strong>Together ♡</strong>
+            </div>
+
+        </div>
+
+    </footer>
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+</body>
+</html>

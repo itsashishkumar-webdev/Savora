@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pizza Palace | SAVORA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+       
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        radial-gradient(circle at 10% 10%, rgba(255, 180, 80, 0.25), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(255, 120, 50, 0.18), transparent 30%),
+        linear-gradient(135deg, #fff4d6 0%, #ffe0a8 45%, #ffd08a 100%);
+
+    color: #3b2418;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+/* ===== SAVORA PREMIUM HEADER ===== */
+
+header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        120deg,
+        #b91524 0%,
+        #f13b20 38%,
+        #ff7628 72%,
+        #ffb52e 100%
+    );
+    color: #ffffff;
+    text-align: center;
+    padding: 42px 20px 35px;
+    box-shadow: 0 8px 25px rgba(120, 25, 0, 0.25);
+    border-bottom: 5px solid #ffd34e;
+}
+
+/* SAVORA brand name */
+header h1,
+header h2 {
+    margin: 5px 0 12px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: #ffffff;
+    text-shadow: 0 4px 12px rgba(90, 15, 0, 0.3);
+}
+
+/* Large logo when SAVORA uses h1 */
+header h1 {
+    font-size: clamp(36px, 5vw, 58px);
+}
+
+/* Tagline and other header text */
+header p {
+    margin: 8px 0;
+    color: #fff7e5;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* Back to Home button */
+header a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 11px 22px;
+    color: #a92516;
+    background: #fff0bd;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 4px 0 rgba(120, 25, 0, 0.2);
+    transition: all 0.25s ease;
+}
+
+header a:hover {
+    background: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(100, 20, 0, 0.2);
+}
+
+/* MAIN CONTENT */
+
+.container,
+.menu-container,
+.main-container {
+    width: 94%;
+    max-width: 1400px;
+    margin: 30px auto;
+}
+
+/* RESTAURANT INTRODUCTION */
+.restaurant-info {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        120deg,
+        #7f160e 0%,
+        #c6281c 45%,
+        #f4511e 100%
+    );
+    color: #ffffff;
+    border: 2px solid rgba(255, 207, 83, 0.85);
+    border-left: 8px solid #ffd34e;
+    border-radius: 24px;
+    padding: 30px;
+    margin: 24px 0 32px;
+    box-shadow: 0 12px 28px rgba(100, 25, 0, 0.22);
+}
+
+/* Restaurant name */
+.restaurant-info h2,
+.restaurant-info h3 {
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    margin: 0 0 14px;
+    text-shadow: 0 3px 8px rgba(70, 10, 0, 0.25);
+}
+
+/* Restaurant description and details */
+.restaurant-info p,
+.restaurant-info span {
+    color: #fff3d6;
+    line-height: 1.7;
+}
+
+/* Highlight rating and delivery details */
+.restaurant-info strong {
+    color: #ffdf66;
+    font-weight: 800;
+}
+
+/* Mobile-friendly spacing */
+@media (max-width: 600px) {
+    .restaurant-info {
+        padding: 22px 18px;
+        border-radius: 18px;
+        margin: 18px 0 24px;
+    }
+
+    .restaurant-info h2,
+    .restaurant-info h3 {
+        font-size: 23px;
+    }
+}
+
+/* SECTION HEADINGS */
+
+h2 {
+    color: #e94352;
+}
+
+h3 {
+    color: #6336a3;
+}
+
+/* CATEGORY BUTTONS */
+
+/* ===== SAVORA CATEGORY BUTTONS ===== */
+
+.categories,
+.category-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0 32px;
+    padding: 20px;
+    background: linear-gradient(135deg, #a91f15, #f04a20, #ff792b);
+    border: 2px solid #ffd34e;
+    border-radius: 22px;
+    box-shadow: 0 8px 22px rgba(100, 25, 0, 0.2);
+}
+
+/* Normal category buttons */
+.categories button,
+.category-buttons button {
+    border: 2px solid #ffe0a0;
+    border-radius: 30px;
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #fff8e6, #ffe5ad);
+    color: #9b2c16;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(100, 25, 0, 0.2);
+    transition: all 0.25s ease;
+}
+
+/* Hover effect */
+.categories button:hover,
+.category-buttons button:hover {
+    background: #ffffff;
+    color: #e63818;
+    border-color: #ffffff;
+    transform: translateY(-4px);
+    box-shadow: 0 7px 14px rgba(80, 15, 0, 0.25);
+}
+
+/* Active category */
+.categories button.active,
+.category-buttons button.active,
+.categories button.selected,
+.category-buttons button.selected {
+    background: linear-gradient(135deg, #ffe66d, #ffbd32);
+    color: #7d200e;
+    border-color: #ffffff;
+    box-shadow: 0 4px 0 #b85a16;
+    transform: translateY(-2px);
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .categories,
+    .category-buttons {
+        gap: 9px;
+        padding: 15px 10px;
+    }
+
+    .categories button,
+    .category-buttons button {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+}
+
+/* FOOD MENU GRID */
+
+.food-grid,
+.menu-grid,
+#foodList,
+#foods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.food-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.food-card button {
+    margin-top: auto;
+}
+
+/* FOOD CARDS */
+
+/* SAVORA PREMIUM FOOD CARDS */
+
+.food-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    text-align: center;
+
+    background: linear-gradient(145deg, #ffffff, #fffaf5);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 22px;
+
+    box-shadow:
+        0 8px 24px rgba(93, 35, 15, 0.12),
+        0 2px 5px rgba(93, 35, 15, 0.06);
+
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.food-card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 16px 34px rgba(93, 35, 15, 0.18),
+        0 4px 10px rgba(93, 35, 15, 0.08);
+}
+
+/* Food picture frame — picture itself unchanged */
+.food-emoji {
+    width: 100%;
+    height: 180px;
+    margin: 0 auto 15px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #fff3e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.food-emoji img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Food names */
+.food-card h3 {
+    color: #512b20;
+    font-size: 19px;
+    margin: 12px 0 8px;
+    font-weight: 800;
+}
+
+/* Food descriptions */
+.food-card p {
+    color: #79665d;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 42px;
+}
+
+/* Prices */
+.food-card .price {
+    color: #d94324;
+    font-size: 25px;
+    font-weight: 900;
+    margin: 14px 0;
+}
+
+/* Add-to-cart button */
+.food-card button {
+    width: 100%;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 10px;
+    margin-top: auto;
+
+    background: linear-gradient(135deg, #f4512a, #d92d18);
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+
+    box-shadow: 0 4px 10px rgba(217, 45, 24, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    min-height: 48px;
+    flex-shrink: 0;
+}
+
+.food-card button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 14px rgba(217, 45, 24, 0.25);
+}
+
+/* BUTTONS */
+
+button,
+.add-to-cart {
+    transition: 0.25s ease;
+}
+
+button.add-to-cart,
+.add-to-cart {
+    background: linear-gradient(110deg, #ff4d62, #ff8535);
+    color: white;
+    border: none;
+    border-radius: 11px;
+    padding: 13px 17px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+button.add-to-cart:hover,
+.add-to-cart:hover {
+    background: linear-gradient(110deg, #e82e4c, #f46b24);
+    transform: scale(1.03);
+}
+
+/* CART PANEL */
+
+.cart,
+.cart-panel,
+#cart {
+    background: linear-gradient(145deg, #fff8e8, #ffffff);
+    border: 3px solid #ffd34e;
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: 0 12px 28px rgba(100, 25, 0, 0.18);
+    color: #7d250e;
+}
+
+.cart h2,
+.cart-panel h2,
+#cart h2 {
+    color: #c6281c;
+    font-size: 25px;
+    font-weight: 900;
+    padding-bottom: 14px;
+    border-bottom: 2px dashed #ffbd35;
+}
+
+.cart-total,
+.total {
+    color: #c6281c;
+    font-size: 27px;
+    font-weight: 900;
+    padding: 14px;
+    margin-top: 18px;
+    background: linear-gradient(135deg, #ffe9a8, #fff4d1);
+    border-radius: 14px;
+    border: 2px solid #ffd34e;
+}
+
+/* SAVORA PREMIUM CHECKOUT BUTTON */
+
+.checkout-btn,
+button.checkout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 58px;
+    box-sizing: border-box;
+    padding: 16px 20px;
+
+    background: linear-gradient(135deg, #ff6844, #ed351d);
+    color: #ffffff;
+
+    border: none;
+    border-radius: 16px;
+
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 20px rgba(237, 53, 29, 0.22);
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.checkout-btn:hover {
+    background: linear-gradient(135deg, #f65330, #d92b16);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(237, 53, 29, 0.30);
+}
+
+.checkout-btn:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 4px 10px rgba(237, 53, 29, 0.20);
+}
+
+.checkout-btn:focus-visible {
+    outline: 3px solid #ffb49f;
+    outline-offset: 4px;
+}
+
+
+/* INPUTS */
+
+input,
+textarea,
+select {
+    max-width: 100%;
+    border: 1px solid #e5d6ed;
+    border-radius: 10px;
+    padding: 12px;
+    font-family: inherit;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid #ff9d70;
+    border-color: #ff714d;
+}
+
+/* FOOTER */
+
+footer {
+    background: linear-gradient(110deg, #43215f, #753c96);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 45px;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+    .container,
+    .menu-container,
+    .main-container {
+        width: 92%;
+    }
+
+    .food-grid,
+    .menu-grid,
+    #foodList,
+    #foods {
+        grid-template-columns: 1fr;
+    }
+
+    .food-card {
+        padding: 15px;
+    }
+
+    .categories button,
+    .category-buttons button {
+        padding: 10px 15px;
+    }
+}
+.menu-title {
+    color: #fff2a8 !important;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 4px 12px rgba(100, 20, 0, 0.4);
+    margin: 28px 0;
+}
+
+/* PREMIUM PROCEED TO CHECKOUT BUTTON */
+
+button.checkout-button {
+    background: linear-gradient(135deg, #ff6844, #e83219) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 14px !important;
+    width: 100%;
+    min-height: 56px;
+    padding: 16px 20px;
+    box-sizing: border-box;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(232, 50, 25, 0.22) !important;
+    transition: background 0.25s ease, transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+button.checkout-button:hover {
+    background: linear-gradient(135deg, #f4512a, #c92514) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(232, 50, 25, 0.30) !important;
+}
+
+button.checkout-button:active {
+    transform: scale(0.98);
+}
+/* =========================================================
+   SAVORA PREMIUM RESTAURANT DESIGN
+   Visual upgrade only - existing HTML/JS/data preserved
+   ========================================================= */
+
+/* PREMIUM PAGE BACKGROUND */
+body {
+    background:
+        radial-gradient(circle at 10% 10%, rgba(255, 196, 65, 0.20), transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(255, 85, 35, 0.25), transparent 30%),
+        radial-gradient(circle at 50% 90%, rgba(120, 15, 30, 0.35), transparent 35%),
+        linear-gradient(135deg, #ff8a24 0%, #ed3b20 45%, #761526 100%);
+    background-attachment: fixed;
+}
+
+/* PREMIUM HEADER */
+header {
+    position: relative;
+    overflow: hidden;
+    padding: 55px 20px 45px;
+
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255, 210, 80, 0.25), transparent 30%),
+        radial-gradient(circle at 85% 30%, rgba(255, 110, 40, 0.30), transparent 35%),
+        linear-gradient(135deg, #8d1420, #e63320 48%, #ff8b27);
+
+    border-bottom: 2px solid rgba(255, 215, 90, 0.75);
+
+    box-shadow:
+        0 15px 45px rgba(60, 10, 10, 0.30);
+}
+
+/* Decorative glow */
+header::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    top: -150px;
+    left: -80px;
+
+    background: rgba(255, 208, 75, 0.18);
+    border-radius: 50%;
+    filter: blur(10px);
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: -180px;
+    bottom: -220px;
+
+    border: 1px solid rgba(255, 225, 130, 0.25);
+    border-radius: 50%;
+}
+
+/* SAVORA LOGO */
+header h1 {
+    position: relative;
+    z-index: 2;
+
+    font-size: clamp(42px, 6vw, 70px);
+    letter-spacing: 8px;
+    margin-bottom: 8px;
+
+    text-shadow:
+        0 5px 15px rgba(70, 0, 0, 0.35),
+        0 0 30px rgba(255, 220, 120, 0.15);
+}
+
+header p {
+    position: relative;
+    z-index: 2;
+
+    font-size: 17px;
+    letter-spacing: 2px;
+    opacity: 0.95;
+}
+
+/* BACK BUTTON */
+header a {
+    position: relative;
+    z-index: 3;
+
+    margin-top: 20px;
+    padding: 12px 24px;
+
+    background: rgba(255, 248, 225, 0.95);
+    color: #9c2517;
+
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 50px;
+
+    box-shadow:
+        0 8px 25px rgba(70, 10, 0, 0.20),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+
+    transition: all 0.3s ease;
+}
+
+header a:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow:
+        0 14px 30px rgba(70, 10, 0, 0.28);
+}
+
+/* MAIN LAYOUT */
+.layout {
+    width: 94%;
+    max-width: 1450px;
+    margin: 35px auto;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 28px;
+    align-items: start;
+}
+
+/* RESTAURANT INFORMATION */
+.restaurant-info {
+    position: relative;
+    overflow: hidden;
+
+    margin: 0 0 30px;
+    padding: 32px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(117, 15, 25, 0.96),
+            rgba(205, 40, 25, 0.92),
+            rgba(246, 91, 31, 0.90)
+        );
+
+    border: 1px solid rgba(255, 220, 120, 0.55);
+    border-left: 4px solid #ffd45a;
+    border-radius: 26px;
+
+    box-shadow:
+        0 18px 45px rgba(80, 15, 5, 0.25),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+/* Decorative circle inside restaurant card */
+.restaurant-info::after {
+    content: "";
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    right: -80px;
+    top: -100px;
+
+    border: 1px solid rgba(255, 220, 100, 0.20);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 25px rgba(255,220,100,0.04),
+        0 0 0 50px rgba(255,220,100,0.025);
+}
+
+.restaurant-info h2 {
+    position: relative;
+    z-index: 2;
+
+    font-size: 32px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.restaurant-info p {
+    position: relative;
+    z-index: 2;
+
+    color: #fff5df;
+}
+
+/* MENU TITLE */
+.menu-title {
+    position: relative;
+
+    margin: 15px 0 18px;
+    padding-left: 4px;
+
+    font-size: clamp(28px, 4vw, 40px);
+    letter-spacing: 3px;
+
+    color: #fff4cf !important;
+
+    text-shadow:
+        0 5px 15px rgba(80, 10, 0, 0.35);
+}
+
+.menu-title::after {
+    content: "";
+    display: block;
+
+    width: 70px;
+    height: 4px;
+
+    margin-top: 12px;
+
+    border-radius: 10px;
+    background: linear-gradient(90deg, #ffd34e, #ff7430);
+}
+
+/* CATEGORY AREA */
+.categories {
+    position: relative;
+
+    margin: 0 0 30px;
+    padding: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(112, 15, 25, 0.82),
+            rgba(208, 45, 25, 0.65)
+        );
+
+    border: 1px solid rgba(255, 213, 85, 0.55);
+    border-radius: 22px;
+
+    box-shadow:
+        0 12px 35px rgba(70, 10, 0, 0.20),
+        inset 0 1px 0 rgba(255,255,255,0.10);
+}
+
+.categories button {
+    border: 1px solid rgba(255, 236, 190, 0.75);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 250, 238, 0.96),
+            rgba(255, 226, 170, 0.92)
+        );
+
+    color: #8e2919;
+
+    border-radius: 50px;
+
+    padding: 11px 20px;
+
+    box-shadow:
+        0 5px 12px rgba(70, 15, 0, 0.15);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.categories button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 20px rgba(70, 15, 0, 0.25);
+}
+
+.categories button.active {
+    background:
+        linear-gradient(135deg, #ffd85a, #ff9e2c);
+
+    color: #751d12;
+
+    border-color: #fff1b0;
+
+    box-shadow:
+        0 7px 18px rgba(255, 163, 35, 0.30);
+}
+
+/* FOOD GRID */
+.food-grid {
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 22px;
+}
+
+/* PREMIUM FOOD CARD */
+.food-card {
+    position: relative;
+
+    padding: 13px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.98),
+            rgba(255,247,236,0.96)
+        );
+
+    border: 1px solid rgba(255,255,255,0.75);
+    border-radius: 24px;
+
+    box-shadow:
+        0 15px 35px rgba(70, 20, 10, 0.16),
+        0 3px 8px rgba(70, 20, 10, 0.08);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.food-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 25px 50px rgba(70, 15, 5, 0.25),
+        0 8px 15px rgba(70, 15, 5, 0.10);
+}
+
+/* FOOD IMAGE */
+.food-emoji {
+    height: 190px;
+    margin-bottom: 14px;
+
+    border-radius: 18px;
+
+    background: #f8e7d4;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,0.55);
+
+    overflow: hidden;
+}
+
+.food-emoji img {
+    transition:
+        transform 0.45s ease;
+}
+
+.food-card:hover .food-emoji img {
+    transform: scale(1.06);
+}
+
+/* FOOD NAME */
+.food-card h3 {
+    color: #43241b;
+
+    font-size: 18px;
+    line-height: 1.3;
+
+    margin: 10px 3px 6px;
+}
+
+/* DESCRIPTION */
+.food-card p {
+    color: #806c63;
+
+    font-size: 13px;
+    line-height: 1.55;
+
+    margin: 5px 3px;
+}
+
+/* PRICE */
+.food-card .price {
+    color: #c92d1b;
+
+    font-size: 24px;
+    font-weight: 900;
+
+    margin: 12px 3px;
+}
+
+/* ADD TO CART */
+.food-card button {
+    border-radius: 14px;
+
+    background:
+        linear-gradient(135deg, #ef4b2c, #c91f1b);
+
+    box-shadow:
+        0 7px 16px rgba(201, 31, 27, 0.22);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.food-card button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 22px rgba(201, 31, 27, 0.32);
+}
+
+/* =========================================================
+   PREMIUM CART
+   ========================================================= */
+
+.cart {
+    position: sticky;
+    top: 20px;
+
+    padding: 24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,249,235,0.98),
+            rgba(255,238,211,0.96)
+        );
+
+    border: 1px solid rgba(255, 210, 75, 0.75);
+    border-radius: 26px;
+
+    box-shadow:
+        0 20px 45px rgba(70, 20, 5, 0.25);
+
+    color: #632416;
+}
+
+.cart h2 {
+    color: #a92718;
+
+    margin-top: 0;
+
+    font-size: 23px;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid rgba(201, 73, 25, 0.25);
+}
+
+/* CART ITEMS */
+.cart-item {
+    margin: 12px 0;
+    padding: 13px;
+
+    background: rgba(255,255,255,0.65);
+
+    border-radius: 14px;
+
+    border: 1px solid rgba(215, 92, 40, 0.12);
+}
+
+.cart-item strong {
+    color: #542319;
+}
+
+.cart-item p {
+    color: #8b685b;
+    font-size: 13px;
+}
+
+/* QUANTITY */
+.quantity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-top: 10px;
+}
+
+.quantity button {
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #e94b29;
+    color: white;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.quantity span {
+    min-width: 25px;
+    text-align: center;
+    font-weight: 800;
+}
+
+/* CART TOTAL */
+.total {
+    margin-top: 20px;
+
+    padding: 17px;
+
+    background:
+        linear-gradient(135deg, #ffe6a0, #fff3d0);
+
+    border: 1px solid #f1bd46;
+    border-radius: 16px;
+
+    color: #9d2819;
+
+    font-size: 22px;
+    font-weight: 900;
+
+    box-shadow:
+        0 7px 18px rgba(180, 100, 20, 0.12);
+}
+
+/* CHECKOUT BUTTON */
+button.checkout-button {
+    margin-top: 16px;
+
+    min-height: 58px;
+
+    border-radius: 15px !important;
+
+    background:
+        linear-gradient(135deg, #f35b35, #c91e1b) !important;
+
+    box-shadow:
+        0 10px 24px rgba(201, 30, 27, 0.25) !important;
+
+    font-size: 15px;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+button.checkout-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 30px rgba(201, 30, 27, 0.35) !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 950px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart {
+        position: relative;
+        top: auto;
+        order: 2;
+    }
+
+    .food-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .layout {
+        width: 92%;
+        margin: 22px auto;
+    }
+
+    header {
+        padding: 40px 18px 35px;
+    }
+
+    header h1 {
+        font-size: 42px;
+        letter-spacing: 6px;
+    }
+
+    .restaurant-info {
+        padding: 24px 20px;
+    }
+
+    .menu-title {
+        font-size: 27px;
+    }
+
+    .food-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .food-emoji {
+        height: 210px;
+    }
+
+    .categories {
+        padding: 14px;
+    }
+
+    .categories button {
+        padding: 9px 15px;
+        font-size: 12px;
+    }
+}
+
+
+</style>
+</head>
+
+<body data-menu-category="{{ menu_category }}">
+
+<header>
+    <h1> SAVORA</h1>
+    <p>Good Food. Good Mood.</p>
+    <a href="/">← Back to Home</a>
+</header>
+
+<div class="layout">
+
+    <main>
+        <section class="restaurant-info">
+    <h2>{{ restaurant_name }}</h2>
+
+    <p>
+        Fresh food, delicious flavours, and something for everyone.
+    </p>
+
+    <p>
+        ⭐ {{ restaurant_rating }} Rating
+        | 🕒 {{ delivery_time }}
+    </p>
+</section>
+        <h2 class="menu-title">Explore Our Menu</h2>
+
+        <div class="categories" id="categories"></div>
+
+        <div class="food-grid" id="foodGrid"></div>
+    </main>
+
+    <aside class="cart">
+       <h2>🛒 Your Cart</h2>
+
+<div id="cartItems">Your cart is empty.</div>
+
+<div class="total">
+    Total: ₹<span id="total">0</span>
+</div>
+
+<button class="checkout-button" onclick="checkout()">
+    Proceed to Checkout →
+</button>
+        
+    </aside>
+
+</div>
+
+<script>
+const foods = [
+    // ==================== PIZZA ====================
+    {
+        id: 1,
+        name: "Margherita Pizza",
+        cat: "Pizza",
+        price: 149,
+        emoji: "🍕",
+        image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600&auto=format&fit=crop",
+        desc: "Classic Italian pizza topped with rich tomato sauce and melted mozzarella."
+    },
+    {
+        id: 2,
+        name: "Double Cheese Pizza",
+        cat: "Pizza",
+        price: 199,
+        emoji: "🧀",
+        image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600&auto=format&fit=crop",
+        desc: "A cheesy delight loaded with extra melted cheese."
+    },
+    {
+        id: 3,
+        name: "Farmhouse Pizza",
+        cat: "Pizza",
+        price: 249,
+        emoji: "🍕",
+        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&auto=format&fit=crop",
+        desc: "Fresh capsicum, onions, mushrooms and delicious cheese."
+    },
+    {
+        id: 4,
+        name: "Paneer Tikka Pizza",
+        cat: "Pizza",
+        price: 279,
+        emoji: "🍕",
+        image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600&auto=format&fit=crop",
+        desc: "Indian-style paneer tikka with peppers and aromatic spices."
+    },
+    {
+        id: 5,
+        name: "Mexican Pizza",
+        cat: "Pizza",
+        price: 299,
+        emoji: "🌶️",
+        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&auto=format&fit=crop",
+        desc: "A bold combination of spicy toppings and melted cheese."
+    },
+    {
+        id: 6,
+        name: "Corn Cheese Pizza",
+        cat: "Pizza",
+        price: 219,
+        emoji: "🌽",
+        image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600&auto=format&fit=crop",
+        desc: "Sweet golden corn with a generous layer of cheese."
+    },
+    {
+        id: 7,
+        name: "Peri Peri Pizza",
+        cat: "Pizza",
+        price: 259,
+        emoji: "🔥",
+        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&auto=format&fit=crop",
+        desc: "A spicy pizza with bold peri-peri seasoning."
+    },
+    {
+        id: 8,
+        name: "Supreme Veg Pizza",
+        cat: "Pizza",
+        price: 329,
+        emoji: "🍕",
+        image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600&auto=format&fit=crop",
+        desc: "A loaded vegetarian pizza packed with delicious toppings."
+    },
+
+    // ==================== BURGERS ====================
+    {
+        id: 9,
+        name: "Classic Veg Burger",
+        cat: "Burgers",
+        price: 89,
+        emoji: "🍔",
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop",
+        desc: "A crispy vegetable patty with fresh lettuce and signature sauce."
+    },
+    {
+        id: 10,
+        name: "Cheese Burger",
+        cat: "Burgers",
+        price: 119,
+        emoji: "🍔",
+        image: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&auto=format&fit=crop",
+        desc: "A juicy burger layered with delicious melted cheese."
+    },
+    {
+        id: 11,
+        name: "Paneer Burger",
+        cat: "Burgers",
+        price: 149,
+        emoji: "🍔",
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop",
+        desc: "A flavourful Indian paneer patty in a toasted bun."
+    },
+    {
+        id: 12,
+        name: "Double Patty Burger",
+        cat: "Burgers",
+        price: 179,
+        emoji: "🍔",
+        image: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&auto=format&fit=crop",
+        desc: "A towering burger with double patties and creamy sauce."
+    },
+    {
+        id: 13,
+        name: "Chicken Burger",
+        cat: "Burgers",
+        price: 169,
+        emoji: "🍔",
+        image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=600&auto=format&fit=crop",
+        desc: "Crispy chicken with fresh lettuce in a soft burger bun."
+    },
+
+    // ==================== SIDES ====================
+    {
+        id: 14,
+        name: "Classic French Fries",
+        cat: "Sides",
+        price: 79,
+        emoji: "🍟",
+        image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600&auto=format&fit=crop",
+        desc: "Golden, crispy fries sprinkled with a pinch of salt."
+    },
+    {
+        id: 15,
+        name: "Peri Peri Fries",
+        cat: "Sides",
+        price: 99,
+        emoji: "🍟",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScSmhISwI8oS65YDBNP21R0WEaZgv83xX9T9hTWRjGvg&s=10",
+        desc: "Crispy potato fries coated in spicy peri-peri seasoning."
+    },
+    {
+        id: 16,
+        name: "Garlic Bread",
+        cat: "Sides",
+        price: 109,
+        emoji: "🥖",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYsOIEyH7z90RLlT44mf1tnypu0396qw-I3AmKmihwIg&s=10",
+        desc: "Warm toasted bread infused with aromatic garlic butter."
+    },
+    {
+        id: 17,
+        name: "Cheese Garlic Bread",
+        cat: "Sides",
+        price: 149,
+        emoji: "🧀",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw-0QXj2gX0msdXcLXvAKs9hB34Ch1Z29eh7139z1g0w&s=10",
+        desc: "Garlic bread topped with rich, melted cheese."
+    },
+    {
+        id: 18,
+        name: "Chicken Nuggets",
+        cat: "Sides",
+        price: 159,
+        emoji: "🍗",
+        image: "https://images.unsplash.com/photo-1562967914-608f82629710?w=600&auto=format&fit=crop",
+        desc: "Crunchy golden chicken bites served hot."
+    },
+
+    // ==================== PASTA ====================
+    {
+        id: 19,
+        name: "White Sauce Pasta",
+        cat: "Pasta",
+        price: 179,
+        emoji: "🍝",
+        image: "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=600&auto=format&fit=crop",
+        desc: "Creamy white sauce pasta with herbs and a rich flavour."
+    },
+    {
+        id: 20,
+        name: "Red Sauce Pasta",
+        cat: "Pasta",
+        price: 169,
+        emoji: "🍝",
+        image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600&auto=format&fit=crop",
+        desc: "Pasta tossed in a delicious tomato and herb sauce."
+    },
+    {
+        id: 21,
+        name: "Pink Sauce Pasta",
+        cat: "Pasta",
+        price: 199,
+        emoji: "🍝",
+        image: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600&auto=format&fit=crop",
+        desc: "A creamy blend of tomato sauce and white sauce."
+    },
+    {
+        id: 22,
+        name: "Cheese Macaroni",
+        cat: "Pasta",
+        price: 189,
+        emoji: "🧀",
+        image: "https://images.unsplash.com/photo-1543339494-b4cd4f7ba686?w=600&auto=format&fit=crop",
+        desc: "Tender macaroni covered in a smooth, cheesy sauce."
+    },
+
+    // ==================== SANDWICHES ====================
+    {
+        id: 23,
+        name: "Veg Sandwich",
+        cat: "Sandwiches",
+        price: 89,
+        emoji: "🥪",
+        image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&auto=format&fit=crop",
+        desc: "Fresh vegetables layered between soft slices of bread."
+    },
+    {
+        id: 24,
+        name: "Cheese Sandwich",
+        cat: "Sandwiches",
+        price: 119,
+        emoji: "🥪",
+        image: "https://images.unsplash.com/photo-1539252554453-80ab65ce3586?w=600&auto=format&fit=crop",
+        desc: "A toasted sandwich filled with delicious melted cheese."
+    },
+    {
+        id: 25,
+        name: "Paneer Sandwich",
+        cat: "Sandwiches",
+        price: 149,
+        emoji: "🥪",
+        image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&auto=format&fit=crop",
+        desc: "Spiced paneer filling with fresh vegetables and sauces."
+    },
+    {
+        id: 26,
+        name: "Grilled Corn Sandwich",
+        cat: "Sandwiches",
+        price: 129,
+        emoji: "🌽",
+        image: "https://images.unsplash.com/photo-1539252554453-80ab65ce3586?w=600&auto=format&fit=crop",
+        desc: "A golden grilled sandwich with sweet corn and cheese."
+    },
+
+    // ==================== WRAPS ====================
+    {
+        id: 27,
+        name: "Paneer Roll",
+        cat: "Wraps",
+        price: 129,
+        emoji: "🌯",
+        image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600&auto=format&fit=crop",
+        desc: "Soft flatbread wrapped around spicy paneer filling."
+    },
+    {
+        id: 28,
+        name: "Veggie Wrap",
+        cat: "Wraps",
+        price: 99,
+        emoji: "🌯",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvzCgyj3sMdcTRhCStYiQTrm1SlK2D679kmD0Cb33fxA&s=10",
+        desc: "A satisfying wrap filled with vegetables and sauces."
+    },
+    {
+        id: 29,
+        name: "Chicken Roll",
+        cat: "Wraps",
+        price: 159,
+        emoji: "🌯",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7i4D0REVuGqRrog5mSe5_SlO9KgTkj7h6uuMnVqIJcw&s=10",
+        desc: "A flavourful chicken roll with spices and fresh toppings."
+    },
+
+    // ==================== CHICKEN ====================
+    {
+        id: 30,
+        name: "Chicken Wings",
+        cat: "Chicken",
+        price: 229,
+        emoji: "🍗",
+        image: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=600&auto=format&fit=crop",
+        desc: "Juicy chicken wings seasoned and cooked until deliciously crisp."
+    },
+    {
+        id: 31,
+        name: "Crispy Chicken Strips",
+        cat: "Chicken",
+        price: 199,
+        emoji: "🍗",
+        image: "https://images.unsplash.com/photo-1562967914-608f82629710?w=600&auto=format&fit=crop",
+        desc: "Golden, crunchy chicken strips with a satisfying bite."
+    },
+
+    // ==================== DRINKS ====================
+    {
+        id: 32,
+        name: "Cold Coffee",
+        cat: "Drinks",
+        price: 99,
+        emoji: "🥤",
+        image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&auto=format&fit=crop",
+        desc: "Chilled, creamy coffee for a refreshing pick-me-up."
+    },
+    {
+        id: 33,
+        name: "Chocolate Milkshake",
+        cat: "Drinks",
+        price: 129,
+        emoji: "🥛",
+        image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&auto=format&fit=crop",
+        desc: "A rich chocolate milkshake with a smooth, creamy texture."
+    },
+    {
+        id: 34,
+        name: "Fresh Lemonade",
+        cat: "Drinks",
+        price: 49,
+        emoji: "🍋",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQk783GkIGZ2GSFjoLRJ_wusulU5Cl6p-J6V0zorDJ0Ww&s=10",
+        desc: "Fresh lemon flavour served chilled for instant refreshment."
+    },
+    {
+        id: 35,
+        name: "Iced Tea",
+        cat: "Drinks",
+        price: 79,
+        emoji: "🧋",
+        image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&auto=format&fit=crop",
+        desc: "Cool iced tea with a refreshing taste."
+    },
+    {
+        id: 36,
+        name: "Soft Drink",
+        cat: "Drinks",
+        price: 49,
+        emoji: "🥤",
+        image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&auto=format&fit=crop",
+        desc: "A chilled, fizzy drink to enjoy with your meal."
+    },
+
+    // ==================== DESSERTS ====================
+    {
+        id: 37,
+        name: "Chocolate Brownie",
+        cat: "Desserts",
+        price: 99,
+        emoji: "🍫",
+        image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&auto=format&fit=crop",
+        desc: "A rich, fudgy chocolate brownie with an indulgent flavour."
+    },
+    {
+        id: 38,
+        name: "Chocolate Lava Cake",
+        cat: "Desserts",
+        price: 129,
+        emoji: "🍰",
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop",
+        desc: "A decadent chocolate dessert with a soft, gooey centre."
+    },
+    {
+        id: 39,
+        name: "Vanilla Ice Cream",
+        cat: "Desserts",
+        price: 69,
+        emoji: "🍨",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8aWSLIiN6MWviY16okp2ATq6mLblKCpvAi40_0BQwjg&s=10",
+        desc: "Smooth and creamy vanilla ice cream."
+    },
+    // ==================== DESSERTS ====================
+    {
+        id: 40,
+        name: "Chocolate Ice Cream",
+        cat: "Desserts",
+        price: 79,
+        emoji: "🍦",
+        image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&auto=format&fit=crop",
+        desc: "Rich chocolate ice cream for a deliciously sweet finish."
+    },
+
+    // ==================== BIRYANI ====================
+    {
+        id: 41,
+        name: "Chicken Biryani",
+        cat: "Biryani",
+        price: 199,
+        emoji: "🍛",
+        image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?w=600&auto=format&fit=crop",
+        desc: "Aromatic biryani prepared with fragrant rice and spices."
+    },
+
+    // ==================== CHINESE ====================
+    {
+        id: 42,
+        name: "Veg Hakka Noodles",
+        cat: "Chinese",
+        price: 149,
+        emoji: "🍜",
+        image: "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&auto=format&fit=crop",
+        desc: "Delicious noodles tossed with vegetables and Asian sauces."
+    },
+
+    // ==================== INDIAN ====================
+    {
+        id: 43,
+        name: "Paneer Butter Masala",
+        cat: "Indian",
+        price: 189,
+        emoji: "🍲",
+        image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&auto=format&fit=crop",
+        desc: "Paneer cooked in a rich, creamy tomato gravy."
+    },
+
+    // ==================== MEXICAN ====================
+    {
+        id: 44,
+        name: "Mexican Tacos",
+        cat: "Mexican",
+        price: 159,
+        emoji: "🌮",
+        image: "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=600&auto=format&fit=crop",
+        desc: "Tasty tacos with a flavourful filling and fresh toppings."
+    },
+
+    // ==================== HEALTHY FOOD ====================
+    {
+        id: 45,
+        name: "Healthy Salad Bowl",
+        cat: "Healthy",
+        price: 139,
+        emoji: "🥗",
+        image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&auto=format&fit=crop",
+        desc: "A fresh bowl packed with vegetables and wholesome ingredients."
+    },
+
+    // ==================== SOUTH INDIAN ====================
+    {
+        id: 46,
+        name: "Masala Dosa",
+        cat: "South Indian",
+        price: 99,
+        emoji: "🥞",
+        image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop",
+        desc: "Crispy dosa filled with spiced potato and served with chutney."
+    }
+];
+
+let cart = {};
+const defaultCategory = document.body.dataset.menuCategory;
+let selectedCategory = defaultCategory || "All";
+
+function renderCategories() {
+    const categories = ["All", ...new Set(foods.map(food => food.cat))];
+
+    document.getElementById("categories").innerHTML =
+        categories.map(category => `
+            <button
+                class="${category === selectedCategory ? "active" : ""}"
+                onclick="selectCategory('${category}')">
+                ${category}
+            </button>
+        `).join("");
+}
+
+function renderFoods() {
+    const visibleFoods = selectedCategory === "All"
+        ? foods
+        : foods.filter(food => food.cat === selectedCategory);
+
+    document.getElementById("foodGrid").innerHTML =
+        visibleFoods.map(food => `
+            <article class="food-card">
+
+                <div class="food-emoji">
+                    <img
+                        src="${food.image || ''}"
+                        alt="${food.name}"
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+                    <span style="display:none; font-size:75px; width:100%; height:100%; align-items:center; justify-content:center;">
+                        ${food.emoji}
+                    </span>
+                </div>
+
+                <h3>${food.name}</h3>
+                <p>${food.desc}</p>
+                <div class="price">₹${food.price}</div>
+
+                <button onclick="addToCart(${food.id})">
+                    ADD TO CART +
+                </button>
+
+            </article>
+        `).join("");
+}
+
+function selectCategory(category) {
+    selectedCategory = category;
+    renderCategories();
+    renderFoods();
+}
+
+function addToCart(id) {
+    cart[id] = (cart[id] || 0) + 1;
+    renderCart();
+}
+
+function changeQuantity(id, amount) {
+    cart[id] += amount;
+
+    if (cart[id] <= 0) {
+        delete cart[id];
+    }
+
+    renderCart();
+}
+
+function renderCart() {
+    const cartItemsElement = document.getElementById("cartItems");
+    const totalElement = document.getElementById("total");
+
+    let total = 0;
+    let cartHTML = "";
+
+    for (const id in cart) {
+        const food = foods.find(item => item.id === Number(id));
+
+        if (!food) continue;
+
+        const quantity = Number(cart[id]) || 0;
+
+        if (quantity <= 0) continue;
+
+        const itemTotal = food.price * quantity;
+        total += itemTotal;
+
+        cartHTML += `
+            <div class="cart-item">
+                <strong>${food.name}</strong>
+                <p>₹${food.price} × ${quantity} = ₹${itemTotal}</p>
+
+                <div class="quantity">
+                    <button type="button"
+                        onclick="changeQuantity(${food.id}, -1)">−</button>
+
+                    <span>${quantity}</span>
+
+                    <button type="button"
+                        onclick="changeQuantity(${food.id}, 1)">+</button>
+                </div>
+            </div>
+        `;
+    }
+
+    cartItemsElement.innerHTML = cartHTML ||
+        "Your cart is empty. Add something delicious!";
+
+    totalElement.textContent = total;
+}
+
+    document.getElementById("total").textContent = total;
+
+
+function checkout() {
+      if (Object.keys(cart).length === 0) {
+        alert("Your cart is empty. Please add some food first!");
+        return;
+    }
+
+    sessionStorage.setItem("savoraCart", JSON.stringify(cart));
+    sessionStorage.setItem("savoraFoods", JSON.stringify(foods));
+
+    window.location.href = "/checkout";
+}
+renderCategories();
+renderFoods();
+renderCart();
+</script>
+
+
+</body>
+</html>
